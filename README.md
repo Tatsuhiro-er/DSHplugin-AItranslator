@@ -65,8 +65,10 @@
 从 npm 安装或更新到已安装的 profile：
 
 ```sh
-dsh plugin --profile desktop add dsh-translation-suite
+dsh plugin --profile desktop add dsh-translation-suite@0.3.1
 ```
+
+> 新版本发布后的 24 小时内，建议按上面的命令明确写上版本号安装；24 小时后可直接写 `dsh-translation-suite`。
 
 也可以让 Agent 调用插件安装工具，目标填写包名 `dsh-translation-suite`。安装完成后重启 DSH，在侧边栏看到 **AI Translator** 即可使用。
 

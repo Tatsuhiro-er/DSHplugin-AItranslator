@@ -1,0 +1,5 @@
+# dsh-translation-suite bundle: registers the packaged skills/translation-suite
+# SKILL.md on ctx.skills.
+- insert:
+    - id: dsh-translation-suite
+      name: dsh-translation-suite

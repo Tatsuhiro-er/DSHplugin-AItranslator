@@ -1,6 +1,6 @@
 {
   "name": "dsh-translation-suite",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "AI Translator：为 DeepSeek Harness 增加侧边栏翻译工作台（通用、新闻双语、风格迁移、意译润色与 11 个垂直领域），支持接入 OpenAI 兼容、Anthropic、Gemini 等外部模型 API，同时保留综合翻译技能。",
   "type": "module",
   "main": "index.js",

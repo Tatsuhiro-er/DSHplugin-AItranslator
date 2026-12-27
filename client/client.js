@@ -24,7 +24,10 @@ window.__ModuleLoader__.load({
     const zh = {
       nav: 'AI Translator',
       title: 'AI Translator',
-      subtitle: '专业翻译工作台 · 新闻双语、风格迁移与 11 个垂直领域',
+      subtitle: '专业翻译工作台 · 通用直译、新闻意译、方言俚语与垂直领域',
+      uiLanguage: '界面语言',
+      langZhTitle: '切换到中文界面',
+      langEnTitle: '切换到英文界面',
       modelLabel: '翻译模型',
       modelDefault: 'DeepSeek Harness（默认）',
       modelDefaultNamed: 'DeepSeek Harness（默认）· {name}',
@@ -43,16 +46,26 @@ window.__ModuleLoader__.load({
       swap: '交换语言',
       swapUnavailable: '交换语言需要先选定具体的源语言与目标语言',
       modeLabel: '翻译模式',
-      mode_general: '通用翻译',
-      mode_bilingual: '新闻双语对照',
-      mode_style: '风格迁移',
-      mode_polish: '意译润色',
+      mode_general: '通用直译',
+      mode_news: '新闻意译',
+      mode_dialect: '方言俚语',
       mode_domain: '垂直领域',
-      modeDesc_general: '准确、通顺，保持原文语气与格式',
-      modeDesc_bilingual: '原文与译文逐段对照，适合新闻与长文',
-      modeDesc_style: '社畜 / 辣妹 / 武士等风格改写，默认译为日语',
-      modeDesc_polish: '意译润色，让译文更自然易懂',
+      modeDesc_general: '信息、逻辑、语气与格式忠实，不是逐词死译',
+      modeDesc_news: '事实准确第一，按目标语新闻写作习惯重组表达',
+      modeDesc_dialect: '保留口语感与语用功能，俚语脏话按强度处理',
       modeDesc_domain: '按专业领域的术语与格式规范翻译',
+      domainHintLabel: '领域',
+      domainHintPlaceholder: '例如：科技、法律、日常表达（可选）',
+      mediaTypeLabel: '媒体类型',
+      mediaTypePlaceholder: '例如：通讯社、财经媒体、科技资讯（可选）',
+      sceneLabel: '场景',
+      scenePlaceholder: '例如：朋友闲聊、直播弹幕、家庭对话（可选）',
+      relationshipLabel: '人物关系',
+      relationshipPlaceholder: '例如：闺蜜、父子、上下级（可选）',
+      glossaryLabel: '术语表',
+      glossaryPlaceholder: '每行一条：原文=译文（可选）',
+      styleNotesLabel: '风格补充',
+      styleNotesPlaceholder: '补充语气、受众、口音等要求（可选）',
       domainLabel: '专业领域',
       domain_tech: '科技',
       domain_academic: '学术',
@@ -65,13 +78,6 @@ window.__ModuleLoader__.load({
       domain_novel: '小说',
       domain_ecommerce: '电商',
       domain_design: '设计',
-      styleLabel: '风格',
-      style_office: '社畜版',
-      style_gyaru: '辣妹版',
-      style_samurai: '武士版',
-      style_custom: '自定义风格',
-      customStyleLabel: '自定义风格描述',
-      customStylePlaceholder: '描述你想要的人设、语气或使用场景…',
       inputLabel: '原文',
       inputPlaceholder: '粘贴或输入要翻译的文本…\n\nCtrl / ⌘ + Enter 快速翻译',
       charCount: '{count} / {max} 字',
@@ -93,7 +99,6 @@ window.__ModuleLoader__.load({
       warningTitle: '提示',
       errEmpty: '请先输入要翻译的文本',
       errTooLong: '文本超过 {max} 字，请分段翻译',
-      errCustomStyle: '请填写自定义风格描述',
       errCustomTarget: '请填写目标语言名称',
       status401: 'DSH 访问校验未通过，请刷新页面并重新登录',
       status403: '没有权限访问翻译服务',
@@ -180,7 +185,10 @@ window.__ModuleLoader__.load({
     const en = {
       nav: 'AI Translator',
       title: 'AI Translator',
-      subtitle: 'Professional translation workspace · bilingual news, style shifts & 11 domains',
+      subtitle: 'Professional translation workspace · faithful general, news, dialect & slang, and domains',
+      uiLanguage: 'Interface language',
+      langZhTitle: 'Switch to Chinese',
+      langEnTitle: 'Switch to English',
       modelLabel: 'Model',
       modelDefault: 'DeepSeek Harness (default)',
       modelDefaultNamed: 'DeepSeek Harness (default) · {name}',
@@ -199,16 +207,26 @@ window.__ModuleLoader__.load({
       swap: 'Swap languages',
       swapUnavailable: 'Choose a specific source and target language before swapping',
       modeLabel: 'Mode',
-      mode_general: 'General',
-      mode_bilingual: 'Bilingual news',
-      mode_style: 'Style shift',
-      mode_polish: 'Polish',
+      mode_general: 'General (faithful)',
+      mode_news: 'News (sense-for-sense)',
+      mode_dialect: 'Dialect & slang',
       mode_domain: 'Domain',
-      modeDesc_general: 'Accurate and fluent, preserving tone and formatting',
-      modeDesc_bilingual: 'Source and translation line by line for news and long text',
-      modeDesc_style: 'Rewrite as office worker / gyaru / samurai; Japanese by default',
-      modeDesc_polish: 'Free rendering that sounds natural and idiomatic',
+      modeDesc_general: 'Faithful to information, logic, tone and format — not word-for-word',
+      modeDesc_news: 'Facts first, rewritten in natural target-language news style',
+      modeDesc_dialect: 'Keeps spoken feel and pragmatic function; slang and profanity keep their strength',
       modeDesc_domain: 'Terminology and format rules for a professional domain',
+      domainHintLabel: 'Field',
+      domainHintPlaceholder: 'e.g. technology, law, everyday speech (optional)',
+      mediaTypeLabel: 'Media type',
+      mediaTypePlaceholder: 'e.g. wire service, financial media, tech news (optional)',
+      sceneLabel: 'Scene',
+      scenePlaceholder: 'e.g. friends chatting, live comments, family talk (optional)',
+      relationshipLabel: 'Relationship',
+      relationshipPlaceholder: 'e.g. best friends, parent and child, boss and employee (optional)',
+      glossaryLabel: 'Glossary',
+      glossaryPlaceholder: 'One per line: source=target (optional)',
+      styleNotesLabel: 'Style notes',
+      styleNotesPlaceholder: 'Extra tone, audience, or accent notes (optional)',
       domainLabel: 'Domain',
       domain_tech: 'Technology',
       domain_academic: 'Academic',
@@ -221,13 +239,6 @@ window.__ModuleLoader__.load({
       domain_novel: 'Fiction',
       domain_ecommerce: 'E-commerce',
       domain_design: 'Design',
-      styleLabel: 'Style',
-      style_office: 'Office worker',
-      style_gyaru: 'Gyaru',
-      style_samurai: 'Samurai',
-      style_custom: 'Custom',
-      customStyleLabel: 'Custom style description',
-      customStylePlaceholder: 'Describe the persona, tone, or situation…',
       inputLabel: 'Source text',
       inputPlaceholder: 'Paste or type the text to translate…\n\nPress Ctrl / ⌘ + Enter to translate',
       charCount: '{count} / {max} chars',
@@ -249,7 +260,6 @@ window.__ModuleLoader__.load({
       warningTitle: 'Notice',
       errEmpty: 'Enter some text to translate first',
       errTooLong: 'The text exceeds {max} characters. Please split it into smaller parts.',
-      errCustomStyle: 'Describe your custom style',
       errCustomTarget: 'Enter the target language name',
       status401: 'DSH access check failed. Refresh the page and sign in again.',
       status403: 'You do not have permission to use the translation service',
@@ -333,9 +343,8 @@ window.__ModuleLoader__.load({
       externalGroup: '{name} · External API',
     };
 
-    const MODES = ['general', 'bilingual', 'style', 'polish', 'domain'];
+    const MODES = ['general', 'news', 'dialect', 'domain'];
     const DOMAINS = ['tech', 'academic', 'news', 'music', 'medical', 'legal', 'game', 'finance', 'novel', 'ecommerce', 'design'];
-    const STYLES = ['office', 'gyaru', 'samurai', 'custom'];
     const LANGUAGES = [
       { id: 'zh', label: '简体中文' },
       { id: 'ja', label: '日本語' },
@@ -357,8 +366,12 @@ window.__ModuleLoader__.load({
       targetOther: '',
       mode: 'general',
       domain: 'tech',
-      style: 'office',
-      customStyle: '',
+      domainHint: '',
+      glossary: '',
+      styleNotes: '',
+      mediaType: '',
+      scene: '',
+      relationship: '',
       modelKey: '',
     };
     // Survives panel unmounts within this page session; intentionally not written to disk.
@@ -377,7 +390,13 @@ var(--dsw-alias-bg-base,#f7f8fa);}
 .ait-logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#0f766e,#0d9488 55%,#2563eb);box-shadow:0 8px 22px rgba(15,118,110,.25);flex:none;}
 .ait-title{margin:0;font-size:24px;line-height:1.2;font-weight:700;letter-spacing:-.01em;}
 .ait-subtitle{margin:5px 0 0;font-size:12.5px;line-height:1.5;color:var(--dsw-alias-label-secondary,#5b6470);}
+.ait-topright{display:flex;align-items:flex-start;justify-content:flex-end;gap:10px;flex:1 1 470px;min-width:0;}
 .ait-modelbox{display:flex;flex-direction:column;gap:6px;flex:1 1 280px;min-width:230px;max-width:460px;}
+.ait-langswitch{display:inline-flex;align-items:center;justify-content:center;gap:1px;flex:none;height:38px;padding:3px 4px;border:1px solid var(--dsw-alias-border-l2,#e0e4ea);border-radius:10px;background:var(--dsw-alias-bg-layer-1,#fff);}
+.ait-langbtn{height:30px;min-width:32px;padding:0 7px;border:0;border-radius:7px;background:transparent;color:var(--dsw-alias-label-secondary,#5b6470);font-size:11.5px;font-weight:700;letter-spacing:.04em;line-height:1;cursor:pointer;transition:background .15s,color .15s;}
+.ait-langbtn:hover{background:var(--dsw-alias-interactive-bg-hover,rgba(0,0,0,.04));color:var(--dsw-alias-label-primary,#1f2328);}
+.ait-langbtn[aria-pressed="true"],.ait-langbtn[aria-pressed="true"]:hover{background:var(--dsw-alias-brand-primary,#0f766e);color:var(--dsw-alias-label-primary-foreground,#fff);}
+.ait-langsep{padding:0 1px;color:var(--dsw-alias-label-tertiary,#98a2b3);font-size:11.5px;line-height:1;user-select:none;}
 .ait-modelrow{display:flex;align-items:center;gap:8px;}
 .ait-modellabel{font-size:12px;white-space:nowrap;color:var(--dsw-alias-label-secondary,#5b6470);}
 .ait-modelsel{flex:1;min-width:0;}
@@ -403,6 +422,10 @@ var(--dsw-alias-bg-base,#f7f8fa);}
 .ait-options{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;}
 .ait-options .ait-field{flex:1 1 170px;}
 .ait-options .ait-field.is-wide{flex:2 1 240px;}
+.ait-options .ait-field.is-full{flex:1 1 100%;}
+.ait-notes{width:100%;min-height:64px;border:1px solid var(--dsw-alias-border-l2,#e0e4ea);border-radius:10px;background:var(--dsw-alias-bg-layer-1,#fff);color:var(--dsw-alias-label-primary,#1f2328);padding:9px 10px;font-size:12.5px;line-height:1.55;resize:vertical;outline:none;}
+.ait-notes::placeholder{color:var(--dsw-alias-label-tertiary,#98a2b3);}
+.ait-notes:focus-visible{outline:2px solid var(--dsw-alias-border-focus,var(--dsw-alias-brand-primary,#0f766e));outline-offset:1px;}
 .ait-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch;}
 .ait-card{background:var(--dsw-alias-bg-layer-1,#fff);border:1px solid var(--dsw-alias-border-l2,#e5e7eb);border-radius:16px;display:flex;flex-direction:column;min-width:0;min-height:330px;overflow:hidden;box-shadow:0 8px 24px rgba(16,24,40,.04);transition:border-color .15s;}
 .ait-card:focus-within{border-color:var(--dsw-alias-border-focus,var(--dsw-alias-brand-primary,#0f766e));}
@@ -491,14 +514,15 @@ var(--dsw-alias-bg-base,#f7f8fa);}
 .ait-apiactions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
 .ait-checkbox{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--dsw-alias-label-secondary,#5b6470);cursor:pointer;}
 .ait-root button:focus-visible{outline:2px solid var(--dsw-alias-border-focus,var(--dsw-alias-brand-primary,#0f766e));outline-offset:2px;}
-@media (prefers-reduced-motion:reduce){.ait-spinner{animation:none;}.ait-chip,.ait-card{transition:none;}}
+@media (prefers-reduced-motion:reduce){.ait-spinner{animation:none;}.ait-chip,.ait-card,.ait-langbtn{transition:none;}}
 @media (max-width:880px){
   .ait-shell{padding:18px 14px 28px;gap:14px;}
   .ait-workspace{grid-template-columns:minmax(0,1fr);}
   .ait-card{min-height:0;}
   .ait-textarea,.ait-output{min-height:200px;}
   .ait-title{font-size:22px;}
-  .ait-modelbox{max-width:none;width:100%;}
+  .ait-topright{flex:1 1 100%;width:100%;}
+  .ait-modelbox{max-width:none;width:auto;}
 }
 @media (max-width:560px){
   .ait-shell{padding:14px 10px 24px;gap:12px;}
@@ -506,6 +530,9 @@ var(--dsw-alias-bg-base,#f7f8fa);}
   .ait-logo{width:40px;height:40px;border-radius:12px;}
   .ait-title{font-size:20px;}
   .ait-subtitle{font-size:12px;}
+  .ait-topright{flex-wrap:wrap;gap:8px;}
+  .ait-langswitch{order:-1;}
+  .ait-modelbox{flex-basis:100%;width:100%;}
   .ait-controls{padding:12px;border-radius:14px;gap:10px;}
   .ait-langrow{gap:8px;}
   .ait-field{flex-basis:100%;}
@@ -1118,8 +1145,48 @@ var(--dsw-alias-bg-base,#f7f8fa);}
       }
     }
 
-    function App({ t }) {
-      const [form, setForm] = useState(() => ({ ...draft }));
+    function UiLanguageSwitch({ locale, t }) {
+      const [snapshot, setSnapshot] = useState(() => locale.getSnapshot());
+      useEffect(() => {
+        let alive = true;
+        const sync = () => {
+          if (alive) setSnapshot(locale.getSnapshot());
+        };
+        sync();
+        const unsubscribe = locale.subscribe(sync);
+        return () => {
+          alive = false;
+          if (typeof unsubscribe === 'function') unsubscribe();
+        };
+      }, [locale]);
+      const current = snapshot && typeof snapshot.active === 'string' ? snapshot.active.toLowerCase() : '';
+      const effective = current === 'zh' || current.indexOf('zh-') === 0 ? 'zh' : 'en';
+      const options = [
+        { id: 'zh', label: 'CH', titleKey: 'langZhTitle' },
+        { id: 'en', label: 'EN', titleKey: 'langEnTitle' },
+      ];
+      const choose = (id) => {
+        try {
+          locale.setLocale(id);
+        } catch (err) {
+          console.warn('dsh-translation-suite: switching interface language failed', err);
+        }
+      };
+      return h('div', { className: 'ait-langswitch', role: 'group', 'aria-label': t('uiLanguage') },
+        options.map((option, index) => h(React.Fragment, { key: option.id },
+          index ? h('span', { className: 'ait-langsep', 'aria-hidden': 'true' }, '/') : null,
+          h('button', {
+            type: 'button',
+            className: 'ait-langbtn',
+            'aria-pressed': effective === option.id,
+            'aria-label': t(option.titleKey),
+            title: t(option.titleKey),
+            onClick: () => choose(option.id),
+          }, option.label))));
+    }
+
+    function App({ t, locale }) {
+      const [form, setForm] = useState(() => ({ ...draft, mode: MODES.includes(draft.mode) ? draft.mode : 'general' }));
       const formRef = useRef(form);
       formRef.current = form;
       const [catalog, setCatalog] = useState(null);
@@ -1228,11 +1295,7 @@ var(--dsw-alias-bg-base,#f7f8fa);}
       const parsedSaved = parseKey(form.modelKey);
 
       const chooseMode = (mode) => {
-        if (mode === 'style' && form.targetLang === 'zh') {
-          update({ mode, targetLang: 'ja' });
-        } else {
-          update({ mode });
-        }
+        update({ mode });
         setError('');
       };
 
@@ -1269,10 +1332,6 @@ var(--dsw-alias-bg-base,#f7f8fa);}
           setError(t('errCustomTarget'));
           return;
         }
-        if (form.mode === 'style' && form.style === 'custom' && !form.customStyle.trim()) {
-          setError(t('errCustomStyle'));
-          return;
-        }
         setLoading(true);
         setError('');
         setCopyError('');
@@ -1285,8 +1344,12 @@ var(--dsw-alias-bg-base,#f7f8fa);}
           targetOther: form.targetLang === 'other' ? form.targetOther : '',
           mode: form.mode,
           domain: form.domain,
-          style: form.style,
-          customStyle: form.customStyle,
+          domainHint: form.domainHint,
+          glossary: form.glossary,
+          styleNotes: form.styleNotes,
+          mediaType: form.mediaType,
+          scene: form.scene,
+          relationship: form.relationship,
         };
         const chosen = selected || parseKey(form.modelKey);
         if (chosen) {
@@ -1362,7 +1425,8 @@ var(--dsw-alias-bg-base,#f7f8fa);}
               h('div', null,
                 h('h1', { className: 'ait-title' }, t('title')),
                 h('p', { className: 'ait-subtitle' }, t('subtitle')))),
-            h('div', { className: 'ait-modelbox' },
+            h('div', { className: 'ait-topright' },
+              h('div', { className: 'ait-modelbox' },
               h('div', { className: 'ait-modelrow' },
                 h('label', { className: 'ait-modellabel', htmlFor: 'ait-model-select' }, t('modelLabel')),
                 h('select', {
@@ -1405,7 +1469,8 @@ var(--dsw-alias-bg-base,#f7f8fa);}
                   'aria-expanded': showProviders,
                   'aria-controls': 'ait-api-panel',
                   onClick: () => setShowProviders((value) => !value),
-                }, t('apiSettings'))))),
+                }, t('apiSettings')))),
+              h(UiLanguageSwitch, { locale, t }))),
 
           showProviders
             ? h(ProviderPanel, { t, onChanged: loadModels, onClose: () => setShowProviders(false) })
@@ -1440,8 +1505,7 @@ var(--dsw-alias-bg-base,#f7f8fa);}
                 onClick: () => chooseMode(mode),
               }, t('mode_' + mode)))),
             h('p', { className: 'ait-modedesc' }, modeDesc),
-            (form.mode === 'domain' || form.mode === 'style' || form.targetLang === 'other')
-              ? h('div', { className: 'ait-options' },
+            h('div', { className: 'ait-options' },
                 form.mode === 'domain'
                   ? h('div', { className: 'ait-field' },
                     h('label', { className: 'ait-fieldlabel', htmlFor: 'ait-domain' }, t('domainLabel')),
@@ -1450,21 +1514,58 @@ var(--dsw-alias-bg-base,#f7f8fa);}
                       onChange: (event) => update({ domain: event.target.value }),
                     }, DOMAINS.map((domain) => h('option', { key: domain, value: domain }, t('domain_' + domain)))))
                   : null,
-                form.mode === 'style'
+                form.mode === 'general'
                   ? h('div', { className: 'ait-field' },
-                    h('label', { className: 'ait-fieldlabel', htmlFor: 'ait-style' }, t('styleLabel')),
-                    h('select', {
-                      id: 'ait-style', className: 'ait-select', value: form.style,
-                      onChange: (event) => update({ style: event.target.value }),
-                    }, STYLES.map((style) => h('option', { key: style, value: style }, t('style_' + style)))))
-                  : null,
-                form.mode === 'style' && form.style === 'custom'
-                  ? h('div', { className: 'ait-field is-wide' },
-                    h('label', { className: 'ait-fieldlabel', htmlFor: 'ait-custom-style' }, t('customStyleLabel')),
+                    h('label', { className: 'ait-fieldlabel', htmlFor: 'ait-domain-hint' }, t('domainHintLabel')),
                     h('input', {
-                      id: 'ait-custom-style', className: 'ait-input', type: 'text', maxLength: 300,
-                      value: form.customStyle, placeholder: t('customStylePlaceholder'),
-                      onChange: (event) => update({ customStyle: event.target.value }),
+                      id: 'ait-domain-hint', className: 'ait-input', type: 'text', maxLength: 40,
+                      value: form.domainHint, placeholder: t('domainHintPlaceholder'),
+                      onChange: (event) => update({ domainHint: event.target.value }),
+                    }))
+                  : null,
+                form.mode === 'news'
+                  ? h('div', { className: 'ait-field' },
+                    h('label', { className: 'ait-fieldlabel', htmlFor: 'ait-media-type' }, t('mediaTypeLabel')),
+                    h('input', {
+                      id: 'ait-media-type', className: 'ait-input', type: 'text', maxLength: 40,
+                      value: form.mediaType, placeholder: t('mediaTypePlaceholder'),
+                      onChange: (event) => update({ mediaType: event.target.value }),
+                    }))
+                  : null,
+                form.mode === 'dialect'
+                  ? [
+                    h('div', { key: 'scene', className: 'ait-field' },
+                      h('label', { className: 'ait-fieldlabel', htmlFor: 'ait-scene' }, t('sceneLabel')),
+                      h('input', {
+                        id: 'ait-scene', className: 'ait-input', type: 'text', maxLength: 60,
+                        value: form.scene, placeholder: t('scenePlaceholder'),
+                        onChange: (event) => update({ scene: event.target.value }),
+                      })),
+                    h('div', { key: 'relationship', className: 'ait-field' },
+                      h('label', { className: 'ait-fieldlabel', htmlFor: 'ait-relationship' }, t('relationshipLabel')),
+                      h('input', {
+                        id: 'ait-relationship', className: 'ait-input', type: 'text', maxLength: 60,
+                        value: form.relationship, placeholder: t('relationshipPlaceholder'),
+                        onChange: (event) => update({ relationship: event.target.value }),
+                      })),
+                  ]
+                  : null,
+                form.mode === 'general' || form.mode === 'news' || form.mode === 'dialect'
+                  ? h('div', { className: 'ait-field' },
+                    h('label', { className: 'ait-fieldlabel', htmlFor: 'ait-style-notes' }, t('styleNotesLabel')),
+                    h('input', {
+                      id: 'ait-style-notes', className: 'ait-input', type: 'text', maxLength: 300,
+                      value: form.styleNotes, placeholder: t('styleNotesPlaceholder'),
+                      onChange: (event) => update({ styleNotes: event.target.value }),
+                    }))
+                  : null,
+                form.mode === 'general' || form.mode === 'news'
+                  ? h('div', { className: 'ait-field is-full' },
+                    h('label', { className: 'ait-fieldlabel', htmlFor: 'ait-glossary' }, t('glossaryLabel')),
+                    h('textarea', {
+                      id: 'ait-glossary', className: 'ait-notes', rows: 2, maxLength: 2000,
+                      value: form.glossary, placeholder: t('glossaryPlaceholder'),
+                      onChange: (event) => update({ glossary: event.target.value }),
                     }))
                   : null,
                 form.targetLang === 'other'
@@ -1475,8 +1576,7 @@ var(--dsw-alias-bg-base,#f7f8fa);}
                       value: form.targetOther, placeholder: t('customTargetPlaceholder'),
                       onChange: (event) => update({ targetOther: event.target.value }),
                     }))
-                  : null)
-              : null),
+                  : null)),
 
           error
             ? h('div', { className: 'ait-error', role: 'alert' },
@@ -1552,7 +1652,7 @@ var(--dsw-alias-bg-base,#f7f8fa);}
         }
       };
       register('main', { key: PANEL_ID, locale: NS }, () =>
-        h('div', { className: 'ait-root notranslate', translate: 'no' }, h(PanelBoundary, { t }, h(App, { t }))));
+        h('div', { className: 'ait-root notranslate', translate: 'no' }, h(PanelBoundary, { t }, h(App, { t, locale: ctx.locale }))));
       register('sidebar.panellist', { id: PANEL_ID, order: 3, label: () => t('nav'), locale: NS }, (owner = {}) =>
         h(TranslatorIcon, { size: owner.size || 17 }));
     }

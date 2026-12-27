@@ -26,12 +26,12 @@ window.__ModuleLoader__.load({
       title: 'AI Translator',
       subtitle: '专业翻译工作台 · 新闻双语、风格迁移与 11 个垂直领域',
       modelLabel: '翻译模型',
-      modelDefault: '跟随 DSH 默认设置',
-      modelDefaultNamed: '跟随 DSH 默认设置 · {name}',
-      modelDefaultEmpty: '跟随 DSH 默认设置（当前未设置）',
+      modelDefault: 'DeepSeek Harness（默认）',
+      modelDefaultNamed: 'DeepSeek Harness（默认）· {name}',
+      modelDefaultEmpty: 'DeepSeek Harness（默认，当前未设置模型）',
       modelLoading: '正在读取模型列表…',
       modelRefresh: '刷新模型列表',
-      modelHint: '译文由所选模型生成（DSH 默认模型或本机配置的外部 API），API 密钥不会发送到浏览器。',
+      modelHint: '默认使用 DeepSeek Harness 内置模型服务；也可在「API 接入」中添加其他服务商。API 密钥不会发送到浏览器。',
       modelError: '模型列表读取失败：{error}',
       modelSaved: '已保存的模型（列表暂不可用）',
       sourceLabel: '源语言',
@@ -99,23 +99,25 @@ window.__ModuleLoader__.load({
       networkError: '无法连接翻译服务：{error}',
       outputPlaceholderHint: '支持日中互译、英语及其他常见语言',
       apiSettings: 'API 接入',
-      apiSettingsTitle: '外部模型 API 接入',
-      apiSettingsDesc: '接入 OpenAI、Anthropic、Gemini 或兼容 API，使用自己的 API Key 翻译。',
+      apiSettingsTitle: '外部模型服务（可选）',
+      apiSettingsDesc: '默认使用 DeepSeek Harness 内置模型翻译。需要其他服务商时，选择服务商、填写 API Key 并从列表选择模型即可。',
       apiClose: '收起',
       apiLoading: '正在读取 API 配置…',
       apiLoadError: 'API 配置读取失败：{error}',
-      apiEmpty: '还没有配置外部 API。点击「添加 API 服务」接入你的模型。',
-      apiAdd: '添加 API 服务',
+      apiDefaultTitle: 'DeepSeek Harness（默认）',
+      apiDefaultDesc: '无需 API Key：翻译模型保持默认时，直接调用 DSH 内置的模型服务（跟随 DSH 默认模型）。',
+      apiEmpty: '尚未配置其他服务商；默认已可使用 DeepSeek Harness。',
+      apiAdd: '添加其他服务商',
       apiEdit: '编辑',
       apiDelete: '删除',
       apiModelsCount: '{count} 个模型',
       apiKeyBadge: '已保存密钥 {hint}',
       apiKeyNone: '未设置密钥',
       apiKeyNotice: 'API Key 只保存在本机 DSH 的凭据存储中；浏览器只会看到是否已保存和末四位提示，译文请求由 Host 端发出。',
-      apiFormAdd: '添加 API 服务',
-      apiFormEdit: '编辑 API 服务',
-      apiPreset: '预设提供商',
-      apiPresetHint: '选择预设会自动填入名称、协议与 Base URL，仍可修改。',
+      apiFormAdd: '连接其他服务商',
+      apiFormEdit: '编辑服务商连接',
+      apiPreset: '服务商',
+      apiPresetHint: '选择服务商即可，名称、协议与 Base URL 会自动填写；高级选项中可修改。',
       apiName: '服务名称',
       apiNamePlaceholder: '例如：我的 DeepSeek',
       apiProtocol: '接口协议',
@@ -128,16 +130,24 @@ window.__ModuleLoader__.load({
       apiBaseUrl: 'Base URL',
       apiBaseUrlPlaceholder: 'https://api.example.com/v1',
       apiKeyLabel: 'API Key',
-      apiKeyPlaceholder: '粘贴 API Key（本机无需密钥的服务可留空）',
+      apiKeyPlaceholder: '粘贴 API Key（Ollama / LM Studio 本机服务可留空）',
       apiKeyPlaceholderEdit: '留空表示不修改已保存的密钥',
       apiKeySavedHint: '当前已保存密钥：{hint}',
       apiClearKey: '清除已保存的密钥',
-      apiModels: '模型 ID',
-      apiModelsPlaceholder: '每行一个，或用英文逗号分隔\n例如：gpt-4o-mini\ndeepseek-chat',
-      apiModelsHint: '可手动填写，也可点击「获取模型列表」自动发现。',
+      apiModelLabel: '模型',
+      apiModelPlaceholder: '填写 API Key 后获取模型列表',
+      apiModelPick: '请选择模型',
+      apiModelCustom: '手动填写模型 ID…',
+      apiModelCustomLabel: '自定义模型 ID',
+      apiModelCustomPlaceholder: '例如：gpt-4o-mini',
+      apiModelHint: '填写 API Key 后会自动获取模型列表；也可点击「获取模型列表」。列表不可用时可手动填写模型 ID。',
+      apiModelRequired: '请从列表中选择一个模型，或手动填写模型 ID',
+      apiKeyFirst: '请先填写 API Key，再获取模型列表',
+      apiNoModels: '没有获取到模型，请稍后重试或手动填写模型 ID',
+      apiAdvanced: '高级选项（服务名称、协议、Base URL）',
       apiDiscover: '获取模型列表',
       apiDiscovering: '正在获取模型…',
-      apiDiscoverOk: '已获取 {count} 个模型，已填入上方模型列表。',
+      apiDiscoverOk: '已获取 {count} 个模型，请从上方列表选择。',
       apiSaving: '正在保存…',
       apiSave: '保存',
       apiCancel: '取消',
@@ -145,7 +155,7 @@ window.__ModuleLoader__.load({
       apiDeleted: '已删除「{name}」',
       apiDeleteConfirm: '确定删除「{name}」及其保存的 API Key 吗？',
       apiRequired: '请填写服务名称、Base URL，并至少填写或获取一个模型 ID',
-      apiRequiredBasic: '请先填写服务名称与 Base URL',
+      apiRequiredBasic: '请先填写服务名称、协议与 Base URL（可在高级选项中修改）',
       externalGroup: '{name} · 外部 API',
     };
 
@@ -154,12 +164,12 @@ window.__ModuleLoader__.load({
       title: 'AI Translator',
       subtitle: 'Professional translation workspace · bilingual news, style shifts & 11 domains',
       modelLabel: 'Model',
-      modelDefault: 'Follow DSH default',
-      modelDefaultNamed: 'Follow DSH default · {name}',
-      modelDefaultEmpty: 'Follow DSH default (not set)',
+      modelDefault: 'DeepSeek Harness (default)',
+      modelDefaultNamed: 'DeepSeek Harness (default) · {name}',
+      modelDefaultEmpty: 'DeepSeek Harness (default, no model set)',
       modelLoading: 'Loading models…',
       modelRefresh: 'Refresh model list',
-      modelHint: 'Translations use the selected model (the DSH default or an external API configured locally); API keys never reach the browser.',
+      modelHint: 'Uses the built-in DeepSeek Harness model service by default. Add other providers under “API connections”. API keys never reach the browser.',
       modelError: 'Failed to load models: {error}',
       modelSaved: 'Saved model (list unavailable)',
       sourceLabel: 'Source language',
@@ -227,23 +237,25 @@ window.__ModuleLoader__.load({
       networkError: 'Could not reach the translation service: {error}',
       outputPlaceholderHint: 'Works with Japanese ↔ Chinese, English and other common languages',
       apiSettings: 'API connections',
-      apiSettingsTitle: 'External model APIs',
-      apiSettingsDesc: 'Connect OpenAI, Anthropic, Gemini, or any compatible API and translate with your own API key.',
+      apiSettingsTitle: 'External model services (optional)',
+      apiSettingsDesc: 'DeepSeek Harness translates with its built-in model service by default. For another provider, pick the provider, enter your API key, and choose a model from the list.',
       apiClose: 'Collapse',
       apiLoading: 'Loading API settings…',
       apiLoadError: 'Failed to load API settings: {error}',
-      apiEmpty: 'No external API yet. Use “Add API service” to connect a model.',
-      apiAdd: 'Add API service',
+      apiDefaultTitle: 'DeepSeek Harness (default)',
+      apiDefaultDesc: 'No API key needed: while the translation model stays on default, translations use the built-in DSH model service (following the DSH default model).',
+      apiEmpty: 'No other providers configured yet. DeepSeek Harness is already available by default.',
+      apiAdd: 'Add provider',
       apiEdit: 'Edit',
       apiDelete: 'Delete',
       apiModelsCount: '{count} models',
       apiKeyBadge: 'Key saved {hint}',
       apiKeyNone: 'No API key',
       apiKeyNotice: 'API keys are stored only in this local DSH credential store. The browser sees whether a key is saved and the last four characters; translation requests are made by the Host.',
-      apiFormAdd: 'Add API service',
-      apiFormEdit: 'Edit API service',
-      apiPreset: 'Preset provider',
-      apiPresetHint: 'Choosing a preset fills in the name, protocol, and base URL. You can still edit them.',
+      apiFormAdd: 'Connect another provider',
+      apiFormEdit: 'Edit provider connection',
+      apiPreset: 'Provider',
+      apiPresetHint: 'Pick a provider and the name, protocol, and base URL are filled in automatically; adjust them under Advanced if needed.',
       apiName: 'Service name',
       apiNamePlaceholder: 'e.g. My DeepSeek',
       apiProtocol: 'API protocol',
@@ -256,16 +268,24 @@ window.__ModuleLoader__.load({
       apiBaseUrl: 'Base URL',
       apiBaseUrlPlaceholder: 'https://api.example.com/v1',
       apiKeyLabel: 'API key',
-      apiKeyPlaceholder: 'Paste an API key (leave empty for a local server without auth)',
+      apiKeyPlaceholder: 'Paste an API key (leave empty for local Ollama / LM Studio)',
       apiKeyPlaceholderEdit: 'Leave empty to keep the saved key',
       apiKeySavedHint: 'Saved key: {hint}',
       apiClearKey: 'Clear the saved key',
-      apiModels: 'Model IDs',
-      apiModelsPlaceholder: 'One per line, or separated by commas\ne.g. gpt-4o-mini\ndeepseek-chat',
-      apiModelsHint: 'Enter IDs manually or use “Discover models” to fetch them.',
+      apiModelLabel: 'Model',
+      apiModelPlaceholder: 'Enter an API key to load models',
+      apiModelPick: 'Choose a model',
+      apiModelCustom: 'Enter a model ID manually…',
+      apiModelCustomLabel: 'Custom model ID',
+      apiModelCustomPlaceholder: 'e.g. gpt-4o-mini',
+      apiModelHint: 'The model list loads automatically after you enter an API key; you can also click “Load models”. If the list is unavailable, enter a model ID manually.',
+      apiModelRequired: 'Select a model from the list or enter a model ID',
+      apiKeyFirst: 'Enter an API key before loading models',
+      apiNoModels: 'No models were returned. Try again later or enter a model ID manually.',
+      apiAdvanced: 'Advanced (name, protocol, base URL)',
       apiDiscover: 'Discover models',
       apiDiscovering: 'Fetching models…',
-      apiDiscoverOk: 'Found {count} models and filled the list above.',
+      apiDiscoverOk: 'Found {count} models — choose one above.',
       apiSaving: 'Saving…',
       apiSave: 'Save',
       apiCancel: 'Cancel',
@@ -273,7 +293,7 @@ window.__ModuleLoader__.load({
       apiDeleted: 'Deleted “{name}”',
       apiDeleteConfirm: 'Delete “{name}” and its saved API key?',
       apiRequired: 'Enter a service name, base URL, and at least one model ID',
-      apiRequiredBasic: 'Enter a service name and base URL first',
+      apiRequiredBasic: 'Enter a service name, protocol, and base URL first (under Advanced)',
       externalGroup: '{name} · External API',
     };
 
@@ -393,6 +413,11 @@ var(--dsw-alias-bg-base,#f7f8fa);}
 .ait-apipanel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
 .ait-apipanel-title{margin:0;font-size:15px;font-weight:700;line-height:1.3;}
 .ait-apipanel-desc{margin:4px 0 0;font-size:12px;line-height:1.55;color:var(--dsw-alias-label-secondary,#5b6470);}
+.ait-apidefault{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border:1px solid var(--dsw-alias-border-l2,#e5e7eb);border-radius:12px;background:var(--dsw-alias-bg-layer-2,#f7f8fa);}
+.ait-apidefault-title{font-size:12.5px;font-weight:700;color:var(--dsw-alias-label-primary,#1f2328);}
+.ait-apidefault-desc{font-size:11.5px;line-height:1.5;color:var(--dsw-alias-label-secondary,#5b6470);}
+.ait-apimodelrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.ait-apimodelrow .ait-select{flex:1 1 200px;min-width:0;}
 .ait-apilist{display:flex;flex-direction:column;gap:8px;}
 .ait-apiprovider{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--dsw-alias-border-l2,#e5e7eb);border-radius:12px;background:var(--dsw-alias-bg-layer-2,#f7f8fa);}
 .ait-apiprovider-info{flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:4px;}
@@ -413,7 +438,6 @@ var(--dsw-alias-bg-base,#f7f8fa);}
 .ait-apiform .ait-field{flex:none;min-width:0;}
 .ait-apiform .ait-span2{grid-column:1 / -1;}
 .ait-apiform-title{grid-column:1 / -1;margin:0;font-size:13px;font-weight:700;}
-.ait-textarea.ait-apimodels{min-height:92px;border:1px solid var(--dsw-alias-border-l2,#e0e4ea);border-radius:10px;padding:10px;font-size:12.5px;line-height:1.6;resize:vertical;width:100%;background:var(--dsw-alias-bg-layer-1,#fff);color:var(--dsw-alias-label-primary,#1f2328);flex:none;}
 .ait-apifieldhint{font-size:11.5px;line-height:1.5;color:var(--dsw-alias-label-tertiary,#98a2b3);}
 .ait-apiformfoot{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
 .ait-apimessage{font-size:12px;line-height:1.55;color:var(--dsw-alias-label-secondary,#5b6470);overflow-wrap:anywhere;margin:0;}
@@ -540,6 +564,9 @@ var(--dsw-alias-bg-base,#f7f8fa);}
       const [saving, setSaving] = useState(false);
       const [deletingId, setDeletingId] = useState('');
       const aliveRef = useRef(true);
+      const formRef = useRef(null);
+      formRef.current = form;
+      const busyRef = useRef(false);
 
       const loadProviders = useCallback(async () => {
         setLoading(true);
@@ -574,11 +601,12 @@ var(--dsw-alias-bg-base,#f7f8fa);}
 
       const startAdd = () => {
         const preset = presets.find((item) => item.id === 'openai') || presets[0]
-          || { id: 'custom', name: '', protocol: 'openai', baseUrl: '' };
+          || { id: 'custom', name: '', protocol: 'openai', baseUrl: '', keyRequired: false };
         setForm({
           mode: 'add', id: '', preset: preset.id, name: preset.name, protocol: preset.protocol,
-          baseUrl: preset.baseUrl, apiKey: '', modelsText: '', apiKeySet: false, apiKeyHint: '',
-          clearApiKey: false,
+          baseUrl: preset.baseUrl, apiKey: '', apiKeySet: false, apiKeyHint: '', clearApiKey: false,
+          modelOptions: [], selectedModel: '', manualMode: preset.id === 'custom', customModel: '',
+          showAdvanced: preset.id === 'custom',
         });
         setFormError('');
         setDiscoverMessage('');
@@ -586,11 +614,16 @@ var(--dsw-alias-bg-base,#f7f8fa);}
       };
 
       const startEdit = (provider) => {
+        const preset = presets.find((item) => item.id === (provider.preset || '')) || null;
+        const simple = Boolean(preset && preset.id !== 'custom' && preset.name === provider.name
+          && preset.protocol === provider.protocol && preset.baseUrl === provider.baseUrl);
         setForm({
           mode: 'edit', id: provider.id, preset: provider.preset || 'custom', name: provider.name,
           protocol: provider.protocol, baseUrl: provider.baseUrl, apiKey: '',
-          modelsText: (provider.models || []).join('\n'), apiKeySet: Boolean(provider.apiKeySet),
-          apiKeyHint: provider.apiKeyHint || '', clearApiKey: false,
+          apiKeySet: Boolean(provider.apiKeySet), apiKeyHint: provider.apiKeyHint || '', clearApiKey: false,
+          modelOptions: Array.isArray(provider.models) ? [...provider.models] : [],
+          selectedModel: (provider.models || [])[0] || '', manualMode: false, customModel: '',
+          showAdvanced: !simple,
         });
         setFormError('');
         setDiscoverMessage('');
@@ -614,19 +647,29 @@ var(--dsw-alias-bg-base,#f7f8fa);}
             name: preset.id === 'custom' ? (previousNameWasPreset ? '' : prev.name) : preset.name,
             protocol: preset.protocol,
             baseUrl: preset.baseUrl,
+            modelOptions: [], selectedModel: '', manualMode: preset.id === 'custom', customModel: '',
+            showAdvanced: preset.id === 'custom',
           };
         });
         setFormError('');
         setDiscoverMessage('');
       };
 
-      const discover = async () => {
-        if (!form || discovering || saving) return;
-        if (!form.name.trim() || !form.baseUrl.trim()) {
+      const discover = async (override) => {
+        const current = { ...(formRef.current || {}), ...(override || {}) };
+        if (!formRef.current || busyRef.current) return;
+        if (!current.name.trim() || !current.baseUrl.trim()) {
           setFormError(t('apiRequiredBasic'));
           return;
         }
+        const preset = presets.find((item) => item.id === current.preset);
+        const hasSavedKey = current.mode === 'edit' && current.apiKeySet;
+        if (!current.apiKey.trim() && !hasSavedKey && (!preset || preset.keyRequired)) {
+          setFormError(t('apiKeyFirst'));
+          return;
+        }
         setDiscovering(true);
+        busyRef.current = true;
         setFormError('');
         setDiscoverMessage('');
         try {
@@ -635,32 +678,52 @@ var(--dsw-alias-bg-base,#f7f8fa);}
             headers: { 'content-type': 'application/json', accept: 'application/json' },
             credentials: 'same-origin',
             body: JSON.stringify({
-              ...(form.mode === 'edit' ? { id: form.id } : {}),
-              name: form.name.trim(), protocol: form.protocol, baseUrl: form.baseUrl.trim(),
-              preset: form.preset, apiKey: form.apiKey.trim(), models: [],
+              ...(current.mode === 'edit' ? { id: current.id } : {}),
+              name: current.name.trim(), protocol: current.protocol, baseUrl: current.baseUrl.trim(),
+              preset: current.preset, apiKey: current.apiKey.trim(), models: [],
             }),
           });
           const data = await readJson(response);
           if (!response.ok || !data || !data.ok) throw new Error(apiErrorText(t, response, data));
           const models = Array.isArray(data.models) ? data.models.filter((item) => typeof item === 'string') : [];
           if (!aliveRef.current) return;
-          setForm((prev) => (prev ? { ...prev, modelsText: models.join('\n') } : prev));
-          setDiscoverMessage(t('apiDiscoverOk', { count: models.length }));
+          setForm((prev) => {
+            if (!prev) return prev;
+            let selectedModel = prev.selectedModel;
+            let manualMode = prev.manualMode;
+            if (models.length) {
+              if (!models.includes(selectedModel)) selectedModel = models[0];
+              manualMode = false;
+            }
+            return { ...prev, ...(override || {}), modelOptions: models, selectedModel, manualMode };
+          });
+          if (models.length) setDiscoverMessage(t('apiDiscoverOk', { count: models.length }));
+          else setFormError(t('apiNoModels'));
         } catch (err) {
           if (aliveRef.current) setFormError(actionErrorMessage(t, err));
         } finally {
+          busyRef.current = false;
           if (aliveRef.current) setDiscovering(false);
         }
       };
 
       const save = async () => {
-        if (!form || saving || discovering) return;
-        const models = form.modelsText.split(/[\n,，]+/).map((item) => item.trim()).filter(Boolean);
-        if (!form.name.trim() || !form.baseUrl.trim() || !models.length) {
-          setFormError(t('apiRequired'));
+        if (!form || busyRef.current) return;
+        const chosen = (form.manualMode ? form.customModel : form.selectedModel).trim();
+        if (!form.name.trim() || !form.baseUrl.trim()) {
+          setFormError(t('apiRequiredBasic'));
           return;
         }
+        if (!chosen) {
+          setFormError(t('apiModelRequired'));
+          return;
+        }
+        const models = [];
+        for (const item of [...form.modelOptions, chosen]) {
+          if (typeof item === 'string' && item.trim() && !models.includes(item.trim())) models.push(item.trim());
+        }
         setSaving(true);
+        busyRef.current = true;
         setFormError('');
         try {
           const response = await fetch(apiUrl(PROVIDERS_ROUTE), {
@@ -677,25 +740,29 @@ var(--dsw-alias-bg-base,#f7f8fa);}
           });
           const data = await readJson(response);
           if (!response.ok || !data || !data.ok) throw new Error(apiErrorText(t, response, data));
-          const name = (data.provider && data.provider.name) || form.name.trim();
+          const saved = data.provider || null;
+          const name = (saved && saved.name) || form.name.trim();
+          const selection = saved && saved.id ? keyOf({ provider: 'external:' + saved.id, model: chosen }) : '';
           if (!aliveRef.current) return;
           setForm(null);
           setNotice(t('apiSaved', { name }));
           await loadProviders();
-          if (typeof onChanged === 'function') onChanged();
+          if (typeof onChanged === 'function') onChanged(selection);
         } catch (err) {
           if (aliveRef.current) setFormError(actionErrorMessage(t, err));
         } finally {
+          busyRef.current = false;
           if (aliveRef.current) setSaving(false);
         }
       };
 
       const remove = async (provider) => {
-        if (deletingId || saving || discovering) return;
+        if (deletingId || busyRef.current) return;
         if (typeof window.confirm === 'function' && !window.confirm(t('apiDeleteConfirm', { name: provider.name }))) {
           return;
         }
         setDeletingId(provider.id);
+        busyRef.current = true;
         setError('');
         setNotice('');
         try {
@@ -715,6 +782,7 @@ var(--dsw-alias-bg-base,#f7f8fa);}
         } catch (err) {
           if (aliveRef.current) setError(actionErrorMessage(t, err));
         } finally {
+          busyRef.current = false;
           if (aliveRef.current) setDeletingId('');
         }
       };
@@ -725,6 +793,9 @@ var(--dsw-alias-bg-base,#f7f8fa);}
             h('h2', { className: 'ait-apipanel-title' }, t('apiSettingsTitle')),
             h('p', { className: 'ait-apipanel-desc' }, t('apiSettingsDesc'))),
           h('button', { type: 'button', className: 'ait-btn', onClick: onClose }, t('apiClose'))),
+        h('div', { className: 'ait-apidefault' },
+          h('div', { className: 'ait-apidefault-title' }, t('apiDefaultTitle')),
+          h('div', { className: 'ait-apidefault-desc' }, t('apiDefaultDesc'))),
         loading ? h('p', { className: 'ait-apimessage' }, t('apiLoading')) : null,
         error ? h('p', { className: 'ait-apimessage is-error', role: 'alert' }, error) : null,
         notice ? h('p', { className: 'ait-apimessage is-ok', role: 'status' }, notice) : null,
@@ -768,35 +839,12 @@ var(--dsw-alias-bg-base,#f7f8fa);}
             },
           },
           h('h3', { className: 'ait-apiform-title' }, t(form.mode === 'edit' ? 'apiFormEdit' : 'apiFormAdd')),
-          form.mode === 'add'
-            ? h('div', { className: 'ait-field ait-span2' },
-              h('label', { className: 'ait-fieldlabel', htmlFor: 'ait-api-preset' }, t('apiPreset')),
-              h('select', {
-                id: 'ait-api-preset', className: 'ait-select', value: form.preset, onChange: onPresetChange,
-              }, presets.map((preset) => h('option', { key: preset.id, value: preset.id }, preset.name))),
-              h('div', { className: 'ait-apifieldhint' }, t('apiPresetHint')))
-            : null,
-          h('div', { className: 'ait-field' },
-            h('label', { className: 'ait-fieldlabel', htmlFor: 'ait-api-name' }, t('apiName')),
-            h('input', {
-              id: 'ait-api-name', className: 'ait-input', type: 'text', maxLength: 60,
-              value: form.name, placeholder: t('apiNamePlaceholder'),
-              onChange: (event) => setField({ name: event.target.value }),
-            })),
-          h('div', { className: 'ait-field' },
-            h('label', { className: 'ait-fieldlabel', htmlFor: 'ait-api-protocol' }, t('apiProtocol')),
-            h('select', {
-              id: 'ait-api-protocol', className: 'ait-select', value: form.protocol,
-              onChange: (event) => setField({ protocol: event.target.value }),
-            }, ['openai', 'anthropic', 'gemini'].map((protocol) =>
-              h('option', { key: protocol, value: protocol }, t('apiProtocol_' + protocol))))),
           h('div', { className: 'ait-field ait-span2' },
-            h('label', { className: 'ait-fieldlabel', htmlFor: 'ait-api-baseurl' }, t('apiBaseUrl')),
-            h('input', {
-              id: 'ait-api-baseurl', className: 'ait-input', type: 'text', maxLength: 2048, spellCheck: false,
-              value: form.baseUrl, placeholder: t('apiBaseUrlPlaceholder'),
-              onChange: (event) => setField({ baseUrl: event.target.value }),
-            })),
+            h('label', { className: 'ait-fieldlabel', htmlFor: 'ait-api-preset' }, t('apiPreset')),
+            h('select', {
+              id: 'ait-api-preset', className: 'ait-select', value: form.preset, onChange: onPresetChange,
+            }, presets.map((preset) => h('option', { key: preset.id, value: preset.id }, preset.name))),
+            h('div', { className: 'ait-apifieldhint' }, t('apiPresetHint'))),
           h('div', { className: 'ait-field ait-span2' },
             h('label', { className: 'ait-fieldlabel', htmlFor: 'ait-api-key' }, t('apiKeyLabel')),
             h('input', {
@@ -804,6 +852,12 @@ var(--dsw-alias-bg-base,#f7f8fa);}
               value: form.apiKey,
               placeholder: t(form.mode === 'edit' && form.apiKeySet ? 'apiKeyPlaceholderEdit' : 'apiKeyPlaceholder'),
               onChange: (event) => setField({ apiKey: event.target.value }),
+              onBlur: (event) => {
+                const apiKey = event.target.value;
+                if (apiKey.trim() && !form.modelOptions.length && !discovering && !saving) {
+                  discover({ apiKey });
+                }
+              },
             }),
             form.mode === 'edit' && form.apiKeySet
               ? h('div', { className: 'ait-apifieldhint' },
@@ -816,19 +870,67 @@ var(--dsw-alias-bg-base,#f7f8fa);}
                   t('apiClearKey')))
               : null),
           h('div', { className: 'ait-field ait-span2' },
-            h('label', { className: 'ait-fieldlabel', htmlFor: 'ait-api-models' }, t('apiModels')),
-            h('textarea', {
-              id: 'ait-api-models', className: 'ait-textarea ait-apimodels', spellCheck: false,
-              value: form.modelsText, placeholder: t('apiModelsPlaceholder'),
-              onChange: (event) => setField({ modelsText: event.target.value }),
-            }),
-            h('div', { className: 'ait-apiactions' },
+            h('label', { className: 'ait-fieldlabel', htmlFor: 'ait-api-model' }, t('apiModelLabel')),
+            h('div', { className: 'ait-apimodelrow' },
+              h('select', {
+                id: 'ait-api-model', className: 'ait-select',
+                value: form.manualMode ? '__manual__' : (form.selectedModel || ''),
+                onChange: (event) => {
+                  const value = event.target.value;
+                  if (value === '__manual__') setField({ manualMode: true, selectedModel: '' });
+                  else setField({ manualMode: false, selectedModel: value });
+                },
+              },
+              h('option', { value: '' }, form.modelOptions.length ? t('apiModelPick') : t('apiModelPlaceholder')),
+              form.modelOptions.map((model) => h('option', { key: model, value: model }, model)),
+              h('option', { value: '__manual__' }, t('apiModelCustom'))),
               h('button', {
-                id: 'ait-api-discover', type: 'button', className: 'ait-btn', onClick: discover,
+                id: 'ait-api-discover', type: 'button', className: 'ait-btn', onClick: () => discover(),
                 disabled: discovering || saving,
               }, discovering ? t('apiDiscovering') : t('apiDiscover'))),
-            h('div', { className: 'ait-apifieldhint' }, t('apiModelsHint')),
+            form.manualMode
+              ? h('input', {
+                id: 'ait-api-model-custom', className: 'ait-input', type: 'text', maxLength: 200, spellCheck: false,
+                value: form.customModel, placeholder: t('apiModelCustomPlaceholder'),
+                'aria-label': t('apiModelCustomLabel'),
+                onChange: (event) => setField({ customModel: event.target.value }),
+              })
+              : null,
+            h('div', { className: 'ait-apifieldhint' }, t('apiModelHint')),
             discoverMessage ? h('p', { className: 'ait-apimessage is-ok', role: 'status' }, discoverMessage) : null),
+          h('div', { className: 'ait-span2 ait-apiactions' },
+            h('button', {
+              id: 'ait-api-advanced', type: 'button', className: 'ait-btn',
+              'aria-expanded': Boolean(form.showAdvanced),
+              onClick: () => setField({ showAdvanced: !form.showAdvanced }),
+            }, (form.showAdvanced ? '▾ ' : '▸ ') + t('apiAdvanced'))),
+          form.showAdvanced
+            ? h('div', { className: 'ait-field' },
+              h('label', { className: 'ait-fieldlabel', htmlFor: 'ait-api-name' }, t('apiName')),
+              h('input', {
+                id: 'ait-api-name', className: 'ait-input', type: 'text', maxLength: 60,
+                value: form.name, placeholder: t('apiNamePlaceholder'),
+                onChange: (event) => setField({ name: event.target.value }),
+              }))
+            : null,
+          form.showAdvanced
+            ? h('div', { className: 'ait-field' },
+              h('label', { className: 'ait-fieldlabel', htmlFor: 'ait-api-protocol' }, t('apiProtocol')),
+              h('select', {
+                id: 'ait-api-protocol', className: 'ait-select', value: form.protocol,
+                onChange: (event) => setField({ protocol: event.target.value }),
+              }, ['openai', 'anthropic', 'gemini'].map((protocol) =>
+                h('option', { key: protocol, value: protocol }, t('apiProtocol_' + protocol)))))
+            : null,
+          form.showAdvanced
+            ? h('div', { className: 'ait-field ait-span2' },
+              h('label', { className: 'ait-fieldlabel', htmlFor: 'ait-api-baseurl' }, t('apiBaseUrl')),
+              h('input', {
+                id: 'ait-api-baseurl', className: 'ait-input', type: 'text', maxLength: 2048, spellCheck: false,
+                value: form.baseUrl, placeholder: t('apiBaseUrlPlaceholder'),
+                onChange: (event) => setField({ baseUrl: event.target.value }),
+              }))
+            : null,
           h('div', { className: 'ait-apifieldhint ait-span2' }, t('apiKeyNotice')),
           formError ? h('p', { className: 'ait-apimessage is-error ait-span2', role: 'alert' }, formError) : null,
           h('div', { className: 'ait-apiformfoot' },
@@ -971,7 +1073,7 @@ var(--dsw-alias-bg-base,#f7f8fa);}
         });
       }, []);
 
-      const loadModels = useCallback(async () => {
+      const loadModels = useCallback(async (selection) => {
         setModelsLoading(true);
         setModelsError('');
         try {
@@ -1000,21 +1102,27 @@ var(--dsw-alias-bg-base,#f7f8fa);}
               keys.add(keyOf({ provider: provider.id, model: model.id }));
             }
           }
-          let key = formRef.current.modelKey;
-          if (key && !keys.has(key)) {
-            key = '';
-            writeSavedModel('');
-          }
-          if (!key && !nextCatalog.current) {
-            for (const provider of providers) {
-              const first = (provider.models || [])[0];
-              if (first) {
-                key = keyOf({ provider: provider.id, model: first.id });
-                break;
+          let key = '';
+          if (typeof selection === 'string' && selection && keys.has(selection)) {
+            key = selection;
+          } else {
+            key = formRef.current.modelKey;
+            if (key && !keys.has(key)) {
+              key = '';
+              writeSavedModel('');
+            }
+            if (!key && !nextCatalog.current) {
+              for (const provider of providers) {
+                const first = (provider.models || [])[0];
+                if (first) {
+                  key = keyOf({ provider: provider.id, model: first.id });
+                  break;
+                }
               }
             }
           }
           if (key !== formRef.current.modelKey) update({ modelKey: key });
+          if (key) writeSavedModel(key);
         } catch (err) {
           if (aliveRef.current) {
             setModelsError(err instanceof Error ? err.message : String(err));
@@ -1218,7 +1326,7 @@ var(--dsw-alias-bg-base,#f7f8fa);}
                   className: 'ait-iconbtn',
                   title: t('modelRefresh'),
                   'aria-label': t('modelRefresh'),
-                  onClick: loadModels,
+                  onClick: () => loadModels(),
                   disabled: modelsLoading,
                 }, modelsLoading ? h('span', { className: 'ait-spinner', style: { borderTopColor: 'var(--dsw-alias-label-secondary, #5b6470)', borderColor: 'var(--dsw-alias-border-l2, #e0e4ea)', borderTopStyle: 'solid' } }) : h(RefreshIcon))),
               h('div', { className: 'ait-modelfoot' },
